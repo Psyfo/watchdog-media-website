@@ -6,6 +6,7 @@ import { Analytics } from '@vercel/analytics/next';
 
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
+import UmamiAnalytics from '@/components/UmamiAnalytics';
 import { site, founder } from '@/lib/site';
 
 const fraunces = Fraunces({
@@ -153,6 +154,7 @@ export default function RootLayout({
         <main id='main'>{children}</main>
         <Footer />
         <Analytics />
+        <UmamiAnalytics />
       </body>
     </html>
   );
