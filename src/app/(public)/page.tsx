@@ -6,13 +6,16 @@ import SelectedWorkSection from '../components/productions-section';
 import EmpowermentSection from '../components/empowerment-section';
 import AwardsPressSection from '../components/awards-section';
 import ImageBand from '@/components/ui/ImageBand';
+import { getContent } from '@/lib/content';
 
-export default function Home() {
+export default async function Home() {
+  const { site, stats, formats, services, productions, values, awards, press } = await getContent();
+
   return (
     <>
-      <HeroSection />
-      <ManifestoSection />
-      <ProductionSupportSection />
+      <HeroSection region={site.region} />
+      <ManifestoSection stats={stats} />
+      <ProductionSupportSection formats={formats} />
       <ImageBand
         src="/images/cinema-camera.jpg"
         alt="A cinema camera rigged and ready on a Watchdog Media set."
@@ -26,10 +29,10 @@ export default function Home() {
           </div>
         }
       />
-      <ServicesPreviewSection />
-      <SelectedWorkSection />
-      <EmpowermentSection />
-      <AwardsPressSection />
+      <ServicesPreviewSection services={services} />
+      <SelectedWorkSection productions={productions} />
+      <EmpowermentSection values={values} />
+      <AwardsPressSection awards={awards} press={press} />
     </>
   );
 }

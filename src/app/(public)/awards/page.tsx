@@ -6,7 +6,7 @@ import Kicker from '@/components/ui/Kicker';
 import Button from '@/components/ui/Button';
 import PageHeader from '@/components/ui/PageHeader';
 import { pageMeta } from '@/lib/seo';
-import { awards, press } from '@/lib/site';
+import { getContent } from '@/lib/content';
 
 export const metadata = pageMeta({
   title: 'Awards & Press',
@@ -15,7 +15,9 @@ export const metadata = pageMeta({
   path: '/awards',
 });
 
-export default function AwardsPage() {
+export default async function AwardsPage() {
+  const { awards, press } = await getContent();
+
   return (
     <>
       <PageHeader
@@ -92,7 +94,7 @@ export default function AwardsPage() {
                   <Wrapper
                     {...(hasLink
                       ? {
-                          href: p.href,
+                          href: p.href ?? undefined,
                           target: '_blank',
                           rel: 'noopener noreferrer',
                         }

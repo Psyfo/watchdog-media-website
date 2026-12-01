@@ -7,7 +7,7 @@ import Button from '@/components/ui/Button';
 import PageHeader from '@/components/ui/PageHeader';
 import FounderFeature from '@/components/FounderFeature';
 import { pageMeta } from '@/lib/seo';
-import { site, stats, values } from '@/lib/site';
+import { getContent } from '@/lib/content';
 
 export const metadata = pageMeta({
   title: 'About',
@@ -16,7 +16,9 @@ export const metadata = pageMeta({
   path: '/about',
 });
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { site, stats, values } = await getContent();
+
   return (
     <>
       <PageHeader

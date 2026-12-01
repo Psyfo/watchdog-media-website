@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Container from '@/components/ui/Container';
 import Reveal from '@/components/ui/Reveal';
 import Kicker from '@/components/ui/Kicker';
@@ -6,7 +7,7 @@ import PageHeader from '@/components/ui/PageHeader';
 import FounderFeature from '@/components/FounderFeature';
 import FilmsSection from '@/components/FilmsSection';
 import { pageMeta } from '@/lib/seo';
-import { people, productions } from '@/lib/site';
+import { getContent } from '@/lib/content';
 
 export const metadata = pageMeta({
   title: 'People',
@@ -15,7 +16,9 @@ export const metadata = pageMeta({
   path: '/people',
 });
 
-export default function PeoplePage() {
+export default async function PeoplePage() {
+  const { people, productions } = await getContent();
+
   return (
     <>
       <PageHeader
@@ -50,9 +53,15 @@ export default function PeoplePage() {
                 className='group bg-ink p-8'
               >
                 <div className='flex items-center gap-4'>
-                  <span className='flex h-16 w-16 items-center justify-center border border-white/15 font-display text-2xl text-magenta transition-colors duration-500 group-hover:border-magenta'>
-                    {person.initials}
-                  </span>
+                  {person.photo ? (
+                    <span className='relative h-16 w-16 overflow-hidden border border-white/15 transition-colors duration-500 group-hover:border-magenta'>
+                      <Image src={person.photo} alt={person.name} fill sizes='64px' className='object-cover' />
+                    </span>
+                  ) : (
+                    <span className='flex h-16 w-16 items-center justify-center border border-white/15 font-display text-2xl text-magenta transition-colors duration-500 group-hover:border-magenta'>
+                      {person.initials}
+                    </span>
+                  )}
                   <span className='wd-mono text-[0.65rem] uppercase tracking-widest text-faint'>
                     {person.focus}
                   </span>

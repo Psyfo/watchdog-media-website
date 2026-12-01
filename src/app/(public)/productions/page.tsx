@@ -5,7 +5,7 @@ import Reveal from '@/components/ui/Reveal';
 import Button from '@/components/ui/Button';
 import PageHeader from '@/components/ui/PageHeader';
 import { pageMeta } from '@/lib/seo';
-import { productions } from '@/lib/site';
+import { getContent } from '@/lib/content';
 
 export const metadata = pageMeta({
   title: 'Productions',
@@ -14,7 +14,9 @@ export const metadata = pageMeta({
   path: '/productions',
 });
 
-export default function ProductionsPage() {
+export default async function ProductionsPage() {
+  const { productions } = await getContent();
+
   return (
     <>
       <PageHeader
@@ -26,7 +28,7 @@ export default function ProductionsPage() {
             helped tell.
           </>
         }
-        lead='From a Pixar-bright animation to an award-winning documentary, a noir short to a streaming drama — productions we developed, directed or carried on our shoulders.'
+        lead='From a sun-bright family animation to an award-winning documentary, an intimate short to a streaming drama: productions we developed, directed or carried on our shoulders.'
         meta={
           <div className='flex flex-wrap gap-x-6 gap-y-2'>
             {productions.map((p) => (
@@ -57,7 +59,7 @@ export default function ProductionsPage() {
                 <div className='relative aspect-square overflow-hidden border border-white/10 bg-ink-3'>
                   <Image
                     src={p.poster}
-                    alt={`${p.title} poster`}
+                    alt={p.posterAlt}
                     fill
                     sizes='(max-width: 1024px) 100vw, 50vw'
                     className='object-cover'

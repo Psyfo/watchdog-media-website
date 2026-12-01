@@ -20,7 +20,7 @@ import Button from '@/components/ui/Button';
 import PageHeader from '@/components/ui/PageHeader';
 import ImageBand from '@/components/ui/ImageBand';
 import { pageMeta } from '@/lib/seo';
-import { services, formats } from '@/lib/site';
+import { getContent } from '@/lib/content';
 
 export const metadata = pageMeta({
   title: 'Services',
@@ -37,7 +37,9 @@ const icons: Record<string, PhosphorIcon> = {
   camera: CameraIcon,
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const { services, formats } = await getContent();
+
   return (
     <>
       <PageHeader

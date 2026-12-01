@@ -1,7 +1,7 @@
 import Container from '@/components/ui/Container';
 import PageHeader from '@/components/ui/PageHeader';
 import { pageMeta } from '@/lib/seo';
-import { site } from '@/lib/site';
+import { getContent } from '@/lib/content';
 
 export const metadata = pageMeta({
   title: 'Privacy Policy',
@@ -10,7 +10,9 @@ export const metadata = pageMeta({
   path: '/privacy',
 });
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const { site } = await getContent();
+
   return (
     <>
       <PageHeader

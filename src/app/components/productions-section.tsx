@@ -5,9 +5,9 @@ import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Button from '@/components/ui/Button';
 import ProductionCard from '@/components/ProductionCard';
-import { productions } from '@/lib/site';
+import type { Production } from '@/lib/content';
 
-export default function SelectedWorkSection() {
+export default function SelectedWorkSection({ productions }: { productions: Production[] }) {
   return (
     <section className='relative border-t border-white/10 bg-ink-2 py-24 md:py-36'>
       <Container size='wide'>

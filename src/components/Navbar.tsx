@@ -8,7 +8,12 @@ import { useEffect, useState } from 'react';
 
 import { nav, site } from '@/lib/site';
 
-export default function Navbar() {
+interface NavbarProps {
+  /** Public contact email from the CMS, shown in the mobile menu. */
+  email: string;
+}
+
+export default function Navbar({ email }: NavbarProps) {
   // The menu stays open only on the page it was opened from, so navigating
   // closes it without an effect.
   const [openOn, setOpenOn] = useState<string | null>(null);
@@ -160,10 +165,10 @@ export default function Navbar() {
               transition={{ delay: 0.5 }}
             >
               <a
-                href={`mailto:${site.email}`}
+                href={`mailto:${email}`}
                 className='wd-mono text-sm text-dim'
               >
-                {site.email}
+                {email}
               </a>
             </motion.div>
           </motion.div>
