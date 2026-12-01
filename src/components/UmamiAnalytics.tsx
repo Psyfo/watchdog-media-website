@@ -14,7 +14,7 @@ export default function UmamiAnalytics() {
 
   const src =
     process.env.NEXT_PUBLIC_UMAMI_SRC ??
-    'https://analytics.lab.mahlangu.dev/script.js';
+    'https://analytics.mahlangu.dev/script.js';
 
   return (
     <Script src={src} data-website-id={websiteId} strategy='afterInteractive' />
