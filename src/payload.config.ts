@@ -66,6 +66,9 @@ export default buildConfig({
     // Production stores uploads in Vercel Blob; local dev and CI use ./media.
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      // Keep the plugin's columns even when it is off, so every environment
+      // (and every generated migration) has the same database schema.
+      alwaysInsertFields: true,
       token: process.env.BLOB_READ_WRITE_TOKEN,
       collections: { media: { disablePayloadAccessControl: true } },
       // Browsers upload straight to Blob, so large photos skip Vercel's 4.5 MB request limit.

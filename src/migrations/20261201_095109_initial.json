@@ -1057,6 +1057,19 @@
           "primaryKey": false,
           "notNull": true
         },
+        "prefix": {
+          "name": "prefix",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "''"
+        },
+        "_objectkey": {
+          "name": "_objectkey",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
         "updated_at": {
           "name": "updated_at",
           "type": "timestamp(3) with time zone",
@@ -3006,6 +3019,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "af86f309-54f8-4b77-b0ef-e0fa10b427a6",
+  "id": "f0d8ae4a-e6f9-4ec0-bb94-48209fd9a439",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }
