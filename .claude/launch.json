@@ -3,14 +3,14 @@
   "configurations": [
     {
       "name": "watchdog-dev",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeExecutable": "doppler",
+      "runtimeArgs": ["run", "--project", "watchdog-media-website", "--config", "dev", "--", "npm", "run", "dev"],
       "port": 3000
     },
     {
       "name": "watchdog-prod",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "start", "--", "-p", "3100"],
+      "runtimeExecutable": "doppler",
+      "runtimeArgs": ["run", "--project", "watchdog-media-website", "--config", "dev", "--", "npm", "run", "start", "--", "-p", "3100"],
       "port": 3100
     }
   ]

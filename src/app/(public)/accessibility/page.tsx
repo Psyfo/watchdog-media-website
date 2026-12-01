@@ -1,7 +1,7 @@
 import Container from '@/components/ui/Container';
 import PageHeader from '@/components/ui/PageHeader';
 import { pageMeta } from '@/lib/seo';
-import { site } from '@/lib/site';
+import { getContent } from '@/lib/content';
 
 export const metadata = pageMeta({
   title: 'Accessibility',
@@ -10,7 +10,9 @@ export const metadata = pageMeta({
   path: '/accessibility',
 });
 
-export default function AccessibilityPage() {
+export default async function AccessibilityPage() {
+  const { site } = await getContent();
+
   return (
     <>
       <PageHeader

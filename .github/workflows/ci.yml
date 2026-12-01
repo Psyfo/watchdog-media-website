@@ -15,6 +15,27 @@ jobs:
   build:
     name: build
     runs-on: ubuntu-latest
+
+    # A throwaway Postgres, so CI runs the real migrations (schema and seed)
+    # and builds pages from real CMS content, exactly as a deploy does.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: payload
+          POSTGRES_PASSWORD: payload
+          POSTGRES_DB: payload
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U payload"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URI: postgres://payload:payload@localhost:5432/payload
+      PAYLOAD_SECRET: ci-only-not-a-real-secret
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,15 +49,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Audit dependencies
+        run: npm audit --audit-level=moderate
+
       - name: Lint
         run: npm run lint
 
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Build
-        run: npm run build
-        env:
-          # The contact API reads MAIL_* at runtime (from Vercel/Doppler),
-          # not at build time, so no secrets are needed to compile.
-          NEXT_TELEMETRY_DISABLED: '1'
+      - name: Generated Payload files are up to date
+        run: |
+          npm run generate
+          git diff --exit-code -- src/payload-types.ts 'src/app/(payload)/admin/importMap.js' \
+            || (echo "::error::Run 'npm run generate' and commit the result." && exit 1)
+
+      - name: Migrate, seed and build
+        run: npm run ci

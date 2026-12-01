@@ -1,7 +1,7 @@
 import Container from '@/components/ui/Container';
 import PageHeader from '@/components/ui/PageHeader';
 import { pageMeta } from '@/lib/seo';
-import { site } from '@/lib/site';
+import { getContent } from '@/lib/content';
 
 export const metadata = pageMeta({
   title: 'Terms of Use',
@@ -9,7 +9,9 @@ export const metadata = pageMeta({
   path: '/terms',
 });
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const { site } = await getContent();
+
   return (
     <>
       <PageHeader

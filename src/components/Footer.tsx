@@ -8,7 +8,8 @@ import {
 } from '@phosphor-icons/react/dist/ssr';
 
 import Container from '@/components/ui/Container';
-import { footerNav, site } from '@/lib/site';
+import { getContent } from '@/lib/content';
+import { companyLinks, legalLinks } from '@/lib/site';
 
 // Phosphor has no Vimeo glyph in this version — small brand-accurate fill icon,
 // prop-shaped to match the Phosphor icons used alongside it.
@@ -67,7 +68,14 @@ function LinkColumn({
   );
 }
 
-export default function Footer() {
+export default async function Footer() {
+  const { site, productions, services } = await getContent();
+  const footerNav = {
+    work: productions.map((p) => ({ label: p.title, href: `/productions#${p.slug}` })),
+    services: services.map((s) => ({ label: s.title, href: `/services#${s.slug}` })),
+    company: companyLinks,
+    legal: legalLinks,
+  };
   const year = new Date().getFullYear();
 
   return (

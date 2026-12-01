@@ -3,9 +3,9 @@
 import Container from '@/components/ui/Container';
 import Reveal from '@/components/ui/Reveal';
 import Kicker from '@/components/ui/Kicker';
-import { stats } from '@/lib/site';
+import type { Stat } from '@/lib/content';
 
-export default function ManifestoSection() {
+export default function ManifestoSection({ stats }: { stats: Stat[] }) {
   return (
     <section id='manifesto' className='relative bg-ink py-24 md:py-36'>
       <Container size='wide'>

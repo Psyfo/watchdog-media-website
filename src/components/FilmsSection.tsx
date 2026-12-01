@@ -4,9 +4,11 @@ import { PlayIcon, ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr';
 import Container from '@/components/ui/Container';
 import Reveal from '@/components/ui/Reveal';
 import Kicker from '@/components/ui/Kicker';
-import { films, founder, site } from '@/lib/site';
+import { getContent } from '@/lib/content';
 
-export default function FilmsSection() {
+export default async function FilmsSection() {
+  const { films, founder, site } = await getContent();
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': films.map((f) => {
@@ -14,8 +16,8 @@ export default function FilmsSection() {
       return {
         '@type': 'VideoObject',
         name: f.title,
-        description: `${f.kind} (${f.year}) — ${founder.name}.`,
-        thumbnailUrl: `${site.url}${f.thumb}`,
+        description: `${f.kind} (${f.year}) by ${founder.name}.`,
+        thumbnailUrl: f.thumb.startsWith('http') ? f.thumb : `${site.url}${f.thumb}`,
         uploadDate: f.uploadDate,
         duration: f.durationISO,
         contentUrl: f.url,

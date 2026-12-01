@@ -7,11 +7,10 @@ import { ArrowDownIcon } from '@phosphor-icons/react';
 
 import Container from '@/components/ui/Container';
 import Button from '@/components/ui/Button';
-import { site } from '@/lib/site';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export default function HeroSection() {
+export default function HeroSection({ region }: { region: string }) {
   return (
     <section
       className='relative flex min-h-[100svh] items-end overflow-hidden bg-ink'
@@ -59,7 +58,7 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease, delay: 0.1 }}
         >
-          Film production support &amp; creative — {site.region}
+          Film production support &amp; creative — {region}
         </motion.p>
 
         <motion.h1

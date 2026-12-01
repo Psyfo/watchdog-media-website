@@ -6,9 +6,9 @@ import { ArrowUpRightIcon } from '@phosphor-icons/react';
 import Container from '@/components/ui/Container';
 import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
-import { services } from '@/lib/site';
+import type { Service } from '@/lib/content';
 
-export default function ServicesPreviewSection() {
+export default function ServicesPreviewSection({ services }: { services: Service[] }) {
   return (
     <section className='relative border-t border-white/10 bg-ink py-24 md:py-36'>
       <Container size='wide'>

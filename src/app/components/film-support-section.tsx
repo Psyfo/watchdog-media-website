@@ -4,7 +4,7 @@ import Container from '@/components/ui/Container';
 import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Button from '@/components/ui/Button';
-import { formats } from '@/lib/site';
+import type { Format } from '@/lib/content';
 
 const steps = [
   {
@@ -24,7 +24,7 @@ const steps = [
   },
 ];
 
-export default function ProductionSupportSection() {
+export default function ProductionSupportSection({ formats }: { formats: Format[] }) {
   return (
     <section className='relative border-t border-white/10 bg-ink-2 py-24 md:py-36'>
       <Container size='wide'>

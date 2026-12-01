@@ -4,9 +4,15 @@ import Container from '@/components/ui/Container';
 import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Button from '@/components/ui/Button';
-import { awards, press } from '@/lib/site';
+import type { Award, PressItem } from '@/lib/content';
 
-export default function AwardsPressSection() {
+export default function AwardsPressSection({
+  awards,
+  press,
+}: {
+  awards: Award[];
+  press: PressItem[];
+}) {
   return (
     <section className='relative border-t border-white/10 bg-ink py-24 md:py-36'>
       <Container size='wide'>

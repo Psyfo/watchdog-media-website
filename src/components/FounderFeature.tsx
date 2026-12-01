@@ -5,7 +5,7 @@ import { ArrowUpRightIcon } from '@phosphor-icons/react/dist/ssr';
 import Container from '@/components/ui/Container';
 import Reveal from '@/components/ui/Reveal';
 import Kicker from '@/components/ui/Kicker';
-import { founder } from '@/lib/site';
+import { getContent } from '@/lib/content';
 
 interface FounderFeatureProps {
   /** Compact variant (for the About page): short bio + link through to People. */
@@ -13,10 +13,12 @@ interface FounderFeatureProps {
   className?: string;
 }
 
-export default function FounderFeature({
+export default async function FounderFeature({
   compact = false,
   className = '',
 }: FounderFeatureProps) {
+  const { founder } = await getContent();
+
   return (
     <section
       className={`relative overflow-hidden border-t border-white/10 bg-ink py-24 md:py-32 ${className}`}
@@ -34,13 +36,19 @@ export default function FounderFeature({
           {/* Portrait */}
           <Reveal className='lg:col-span-5'>
             <div className='relative aspect-[4/5] max-w-md overflow-hidden border border-white/10'>
-              <Image
-                src={founder.photo}
-                alt={`${founder.name}, ${founder.role}`}
-                fill
-                sizes='(max-width: 1024px) 100vw, 40vw'
-                className='object-cover object-top'
-              />
+              {founder.photo ? (
+                <Image
+                  src={founder.photo}
+                  alt={founder.photoAlt}
+                  fill
+                  sizes='(max-width: 1024px) 100vw, 40vw'
+                  className='object-cover object-top'
+                />
+              ) : (
+                <div className='flex h-full items-center justify-center bg-ink-3 font-display text-8xl text-magenta/70'>
+                  {founder.initials}
+                </div>
+              )}
               <div className='absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent' />
               <span className='absolute bottom-4 left-4 wd-mono text-[0.65rem] uppercase tracking-widest text-silver/90'>
                 Founder

@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRightIcon } from '@phosphor-icons/react';
 
-import type { Production } from '@/lib/site';
+import type { Production } from '@/lib/content';
 
 interface ProductionCardProps {
   production: Production;
@@ -15,7 +15,7 @@ export default function ProductionCard({
   production,
   priority,
 }: ProductionCardProps) {
-  const { slug, title, category, year, role, poster } = production;
+  const { slug, title, category, year, role, poster, posterAlt } = production;
 
   return (
     <Link
@@ -26,7 +26,7 @@ export default function ProductionCard({
       <div className='relative aspect-[4/5] overflow-hidden border border-white/10 bg-ink-3'>
         <Image
           src={poster}
-          alt={`${title} poster`}
+          alt={posterAlt}
           fill
           sizes='(max-width: 768px) 100vw, 50vw'
           priority={priority}

@@ -5,9 +5,9 @@ import Image from 'next/image';
 import Container from '@/components/ui/Container';
 import Reveal from '@/components/ui/Reveal';
 import Kicker from '@/components/ui/Kicker';
-import { values } from '@/lib/site';
+import type { Value } from '@/lib/content';
 
-export default function EmpowermentSection() {
+export default function EmpowermentSection({ values }: { values: Value[] }) {
   return (
     <section className='relative overflow-hidden border-t border-white/10 bg-ink-2 py-24 md:py-36'>
       {/* Brand wash */}

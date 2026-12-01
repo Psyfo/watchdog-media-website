@@ -3,6 +3,8 @@ import { ArrowLeftIcon } from '@phosphor-icons/react/dist/ssr';
 import Container from '@/components/ui/Container';
 import Button from '@/components/ui/Button';
 
+export const metadata = { title: 'Page not found' };
+
 export default function NotFound() {
   return (
     <section className='relative flex min-h-[100svh] items-center overflow-hidden bg-ink'>
@@ -21,7 +23,7 @@ export default function NotFound() {
         </h1>
         <p className='mx-auto mt-6 max-w-md text-lg leading-relaxed text-dim'>
           This scene didn&rsquo;t make the final cut. The page may have moved, or
-          never existed — but the story continues.
+          never existed, but the story continues.
         </p>
         <div className='mt-12 flex justify-center'>
           <Button href='/' variant='primary'>
