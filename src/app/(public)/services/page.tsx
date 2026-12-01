@@ -20,7 +20,7 @@ import Button from '@/components/ui/Button';
 import PageHeader from '@/components/ui/PageHeader';
 import ImageBand from '@/components/ui/ImageBand';
 import { pageMeta } from '@/lib/seo';
-import { services, formats, site } from '@/lib/site';
+import { services, formats } from '@/lib/site';
 
 export const metadata = pageMeta({
   title: 'Services',

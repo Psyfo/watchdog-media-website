@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { ArrowLeftIcon } from '@phosphor-icons/react/dist/ssr';
 
 import Container from '@/components/ui/Container';

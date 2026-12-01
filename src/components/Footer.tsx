@@ -1,14 +1,11 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
 import {
   InstagramLogoIcon,
   LinkedinLogoIcon,
   XLogoIcon,
   ArrowUpRightIcon,
-} from '@phosphor-icons/react';
+} from '@phosphor-icons/react/dist/ssr';
 
 import Container from '@/components/ui/Container';
 import { footerNav, site } from '@/lib/site';
@@ -71,8 +68,7 @@ function LinkColumn({
 }
 
 export default function Footer() {
-  const [year, setYear] = useState<number | null>(null);
-  useEffect(() => setYear(new Date().getFullYear()), []);
+  const year = new Date().getFullYear();
 
   return (
     <footer className='relative border-t border-white/10 bg-ink-2'>
@@ -158,7 +154,7 @@ export default function Footer() {
       <Container size='wide' className='border-t border-white/10 py-7'>
         <div className='flex flex-col-reverse items-center justify-between gap-5 md:flex-row'>
           <p className='wd-mono text-xs text-faint'>
-            &copy; {year ?? site.founded} {site.legalName}. All rights reserved.
+            &copy; {year} {site.legalName}. All rights reserved.
           </p>
           <div className='flex items-center gap-6'>
             <div className='flex items-center gap-5'>
