@@ -9,9 +9,12 @@ import { useEffect, useState } from 'react';
 import { nav, site } from '@/lib/site';
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  // The menu stays open only on the page it was opened from, so navigating
+  // closes it without an effect.
+  const [openOn, setOpenOn] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const open = openOn === pathname;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -24,9 +27,6 @@ export default function Navbar() {
     document.body.classList.toggle('no-scroll', open);
     return () => document.body.classList.remove('no-scroll');
   }, [open]);
-
-  // Close menu on route change
-  useEffect(() => setOpen(false), [pathname]);
 
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname.startsWith(href);
@@ -85,7 +85,7 @@ export default function Navbar() {
 
           {/* Mobile toggle */}
           <button
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setOpenOn(open ? null : pathname)}
             className='relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-[5px] lg:hidden'
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
